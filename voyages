@@ -1,0 +1,366 @@
+import { useState } from "react";
+import { Button } from "/components/ui/button";
+import { Input } from "/components/ui/input";
+import { Label } from "/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "/components/ui/select";
+import { Textarea } from "/components/ui/textarea";
+
+interface ClientInfo {
+  nom: string;
+  prenom: string;
+  email: string;
+  telephone: string;
+  adresse: string;
+  ville: string;
+  codePostal: string;
+  pays: string;
+  nombrePersonnes: string;
+  dateDepart: string;
+  dateRetour: string;
+  destination: string;
+  preferences: string;
+  commentaires: string;
+}
+
+export default function FormulaireReservationVoyage() {
+  const [clientInfo, setClientInfo] = useState<ClientInfo>({
+    nom: "",
+    prenom: "",
+    email: "",
+    telephone: "",
+    adresse: "",
+    ville: "",
+    codePostal: "",
+    pays: "",
+    nombrePersonnes: "",
+    dateDepart: "",
+    dateRetour: "",
+    destination: "",
+    preferences: "",
+    commentaires: "",
+  });
+
+  const [etape, setEtape] = useState(1);
+
+  const handleInputChange = (field: keyof ClientInfo, value: string) => {
+    setClientInfo(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Informations du client:", clientInfo);
+    alert("Réservation envoyée avec succès!");
+  };
+
+  const etapesSuivantes = () => {
+    if (etape < 3) setEtape(etape + 1);
+  };
+
+  const etapesPrecedentes = () => {
+    if (etape > 1) setEtape(etape - 1);
+  };
+
+  return (
+    <div className="min-h-screen bg-background py-8 px-4">
+      <div className="max-w-4xl mx-auto">
+        <Card className="w-full">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl font-bold text-primary">
+              Formulaire de Réservation de Voyage
+            </CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Remplissez toutes les informations nécessaires pour votre voyage organisé
+            </CardDescription>
+          </CardHeader>
+
+          {/* Indicateur d'étapes */}
+          <div className="px-6 mb-6">
+            <div className="flex justify-between items-center">
+              <div className={`flex items-center ${etape >= 1 ? 'text-primary' : 'text-muted-foreground'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${etape >= 1 ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                  1
+                </div>
+                <span className="ml-2">Informations Personnelles</span>
+              </div>
+              <div className={`flex items-center ${etape >= 2 ? 'text-primary' : 'text-muted-foreground'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${etape >= 2 ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                  2
+                </div>
+                <span className="ml-2">Détails du Voyage</span>
+              </div>
+              <div className={`flex items-center ${etape >= 3 ? 'text-primary' : 'text-muted-foreground'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${etape >= 3 ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                  3
+                </div>
+                <span className="ml-2">Confirmation</span>
+              </div>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+            <CardContent className="space-y-6">
+              {/* Étape 1: Informations Personnelles */}
+              {etape === 1 && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="nom">Nom *</Label>
+                      <Input
+                        id="nom"
+                        value={clientInfo.nom}
+                        onChange={(e) => handleInputChange('nom', e.target.value)}
+                        required
+                        placeholder="Votre nom"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="prenom">Prénom *</Label>
+                      <Input
+                        id="prenom"
+                        value={clientInfo.prenom}
+                        onChange={(e) => handleInputChange('prenom', e.target.value)}
+                        required
+                        placeholder="Votre prénom"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={clientInfo.email}
+                        onChange={(e) => handleInputChange('email', e.target.value)}
+                        required
+                        placeholder="email@exemple.com"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="telephone">Téléphone *</Label>
+                      <Input
+                        id="telephone"
+                        value={clientInfo.telephone}
+                        onChange={(e) => handleInputChange('telephone', e.target.value)}
+                        required
+                        placeholder="+33 1 23 45 67 89"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="adresse">Adresse</Label>
+                    <Input
+                      id="adresse"
+                      value={clientInfo.adresse}
+                      onChange={(e) => handleInputChange('adresse', e.target.value)}
+                      placeholder="Numéro et rue"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="ville">Ville</Label>
+                      <Input
+                        id="ville"
+                        value={clientInfo.ville}
+                        onChange={(e) => handleInputChange('ville', e.target.value)}
+                        placeholder="Ville"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="codePostal">Code Postal</Label>
+                      <Input
+                        id="codePostal"
+                        value={clientInfo.codePostal}
+                        onChange={(e) => handleInputChange('codePostal', e.target.value)}
+                        placeholder="75000"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="pays">Pays</Label>
+                      <Input
+                        id="pays"
+                        value={clientInfo.pays}
+                        onChange={(e) => handleInputChange('pays', e.target.value)}
+                        placeholder="France"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Étape 2: Détails du Voyage */}
+              {etape === 2 && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="destination">Destination *</Label>
+                      <Select
+                        value={clientInfo.destination}
+                        onValueChange={(value) => handleInputChange('destination', value)}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Choisissez une destination" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="paris">Paris, France</SelectItem>
+                          <SelectItem value="rome">Rome, Italie</SelectItem>
+                          <SelectItem value="new-york">New York, USA</SelectItem>
+                          <SelectItem value="tokyo">Tokyo, Japon</SelectItem>
+                          <SelectItem value="bali">Bali, Indonésie</SelectItem>
+                          <SelectItem value="barcelone">Barcelone, Espagne</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="nombrePersonnes">Nombre de personnes *</Label>
+                      <Select
+                        value={clientInfo.nombrePersonnes}
+                        onValueChange={(value) => handleInputChange('nombrePersonnes', value)}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Nombre de voyageurs" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">1 personne</SelectItem>
+                          <SelectItem value="2">2 personnes</SelectItem>
+                          <SelectItem value="3">3 personnes</SelectItem>
+                          <SelectItem value="4">4 personnes</SelectItem>
+                          <SelectItem value="5">5 personnes</SelectItem>
+                          <SelectItem value="6+">6+ personnes</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="dateDepart">Date de départ *</Label>
+                      <Input
+                        id="dateDepart"
+                        type="date"
+                        value={clientInfo.dateDepart}
+                        onChange={(e) => handleInputChange('dateDepart', e.target.value)}
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="dateRetour">Date de retour *</Label>
+                      <Input
+                        id="dateRetour"
+                        type="date"
+                        value={clientInfo.dateRetour}
+                        onChange={(e) => handleInputChange('dateRetour', e.target.value)}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="preferences">Préférences spéciales</Label>
+                    <Textarea
+                      id="preferences"
+                      value={clientInfo.preferences}
+                      onChange={(e) => handleInputChange('preferences', e.target.value)}
+                      placeholder="Régimes alimentaires, allergies, préférences d'hébergement, etc."
+                      rows={3}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Étape 3: Confirmation */}
+              {etape === 3 && (
+                <div className="space-y-6">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Récapitulatif de votre réservation</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <Label className="font-semibold">Informations Personnelles</Label>
+                          <p className="text-sm text-muted-foreground">
+                            {clientInfo.prenom} {clientInfo.nom}
+                          </p>
+                          <p className="text-sm text-muted-foreground">{clientInfo.email}</p>
+                          <p className="text-sm text-muted-foreground">{clientInfo.telephone}</p>
+                        </div>
+                        <div>
+                          <Label className="font-semibold">Détails du Voyage</Label>
+                          <p className="text-sm text-muted-foreground">
+                            Destination: {clientInfo.destination || 'Non spécifiée'}
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            {clientInfo.nombrePersonnes} personne(s)
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            Du {clientInfo.dateDepart} au {clientInfo.dateRetour}
+                          </p>
+                        </div>
+                      </div>
+                      
+                      {clientInfo.preferences && (
+                        <div>
+                          <Label className="font-semibold">Préférences</Label>
+                          <p className="text-sm text-muted-foreground">{clientInfo.preferences}</p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="commentaires">Commentaires supplémentaires</Label>
+                    <Textarea
+                      id="commentaires"
+                      value={clientInfo.commentaires}
+                      onChange={(e) => handleInputChange('commentaires', e.target.value)}
+                      placeholder="Toute information supplémentaire que vous souhaitez partager..."
+                      rows={3}
+                    />
+                  </div>
+                </div>
+              )}
+            </CardContent>
+
+            <CardFooter className="flex justify-between">
+              {etape > 1 && (
+                <Button type="button" variant="outline" onClick={etapesPrecedentes}>
+                  Précédent
+                </Button>
+              )}
+              {etape < 3 ? (
+                <Button type="button" onClick={etapesSuivantes}>
+                  Suivant
+                </Button>
+              ) : (
+                <Button type="submit" className="bg-primary">
+                  Confirmer la réservation
+                </Button>
+              )}
+            </CardFooter>
+          </form>
+        </Card>
+      </div>
+    </div>
+  );
+}
